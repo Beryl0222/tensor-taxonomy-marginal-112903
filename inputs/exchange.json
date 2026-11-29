@@ -1,0 +1,275 @@
+{
+  "catalogs": {
+    "autumn": {
+      "intents": {
+        "visit": [
+          0,
+          3,
+          6
+        ],
+        "cancel": [
+          1,
+          5
+        ],
+        "book": [
+          2,
+          4,
+          7
+        ]
+      },
+      "nodes": {
+        "old-trip": [
+          "visit",
+          "book"
+        ],
+        "booking": [
+          "book"
+        ],
+        "void": [
+          "cancel"
+        ]
+      }
+    },
+    "winter": {
+      "intents": {
+        "visit": [
+          0,
+          6
+        ],
+        "cancel": [
+          1,
+          4,
+          5
+        ],
+        "book": [
+          2,
+          3,
+          7
+        ]
+      },
+      "nodes": {
+        "old-trip": [
+          "visit",
+          "book"
+        ],
+        "scenic": [
+          "visit"
+        ],
+        "booking": [
+          "book"
+        ]
+      }
+    }
+  },
+  "parameter_ids": [
+    "c2",
+    "c4",
+    "c7",
+    "c6",
+    "c3",
+    "c5",
+    "c0",
+    "c1"
+  ],
+  "limits": {
+    "workspace_cells": 8192,
+    "absolute_tolerance": 1e-10,
+    "relative_tolerance": 1e-09
+  },
+  "steps": [
+    {
+      "id": "step-41",
+      "rows": [
+        {
+          "id": "r-cn",
+          "catalog": "autumn",
+          "targets": [
+            "old-trip",
+            "booking"
+          ],
+          "weight": 2.0,
+          "smoothing": 0.1,
+          "chunks": [
+            {
+              "first": 4,
+              "logits": [
+                998.8,
+                999.4,
+                1000.1,
+                999.7
+              ],
+              "active": [
+                true,
+                true,
+                true,
+                true
+              ]
+            },
+            {
+              "first": 0,
+              "logits": [
+                1000.0,
+                1000.3,
+                999.8,
+                1000.05
+              ],
+              "active": [
+                true,
+                true,
+                true,
+                true
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r-th",
+          "catalog": "winter",
+          "targets": [
+            "scenic"
+          ],
+          "weight": 1.0,
+          "smoothing": 0.0,
+          "chunks": [
+            {
+              "first": 0,
+              "logits": [
+                0.3,
+                -0.8,
+                -1.1,
+                0.05
+              ],
+              "active": [
+                false,
+                true,
+                true,
+                true
+              ]
+            },
+            {
+              "first": 4,
+              "logits": [
+                0.9,
+                0.2,
+                0.6,
+                0.2
+              ],
+              "active": [
+                true,
+                true,
+                false,
+                true
+              ]
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "op": "deliver",
+          "row": "r-cn",
+          "first": 4
+        },
+        {
+          "op": "deliver",
+          "row": "r-th",
+          "first": 0
+        },
+        {
+          "op": "deliver",
+          "row": "r-cn",
+          "first": 0
+        },
+        {
+          "op": "deliver",
+          "row": "r-cn",
+          "first": 4
+        },
+        {
+          "op": "deliver",
+          "row": "r-th",
+          "first": 4
+        }
+      ]
+    },
+    {
+      "id": "step-42",
+      "rows": [
+        {
+          "id": "r-jp",
+          "catalog": "winter",
+          "targets": [
+            "scenic",
+            "old-trip"
+          ],
+          "weight": 1.0,
+          "smoothing": 0.2,
+          "chunks": [
+            {
+              "first": 0,
+              "logits": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "active": [
+                true,
+                true,
+                false,
+                true
+              ]
+            },
+            {
+              "first": 4,
+              "logits": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "active": [
+                true,
+                false,
+                false,
+                true
+              ]
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "op": "deliver",
+          "row": "r-jp",
+          "first": 0
+        },
+        {
+          "op": "deliver",
+          "row": "r-jp",
+          "first": 0,
+          "override_logits": [
+            0.0,
+            0.01,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "op": "deliver",
+          "row": "r-jp",
+          "first": 4
+        }
+      ]
+    }
+  ],
+  "large_recipe": {
+    "rows": 9,
+    "intents": 32771,
+    "columns": 131101,
+    "shard_width": 509,
+    "seed": 421,
+    "workspace_cells": 16384,
+    "k": 12
+  }
+}
